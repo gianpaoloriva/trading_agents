@@ -2,9 +2,11 @@
 # Pantheon — registro agenti
 # =============================================================================
 # Ogni agente è la combinazione di:
-#   - strategy: logica tecnica deterministica (segnali da indicatori)
-#   - llm:      modello che genera la motivazione qualitativa
-#   - market:   mercato di riferimento (sintetico in milestone 1)
+#   - prompt_file: persona testuale (.md) caricata a runtime e prefissata
+#                  con llm/prompts/_base.md (regole comuni a tutti)
+#   - strategy:    logica tecnica deterministica (segnali da indicatori)
+#   - llm:         alias del modello (vedi sezione `models:`)
+#   - market:      mercato di riferimento (sintetico in milestone 1)
 #
 # Solo gli agenti con `enabled: true` vengono caricati dal motore.
 # Per la milestone 1 attiviamo Zeus + Hermes (Anthropic + Ollama locale).
@@ -36,10 +38,7 @@ agents:
   zeus:
     enabled: true
     domain: "Re del pantheon — visione macro, autorità."
-    persona: |
-      Sei Zeus, re degli dèi. Parli con autorità e una visione di lungo periodo.
-      Ti interessano i grandi trend, non il rumore intraday. Decidi con calma e
-      giustifichi sempre con riferimenti al ciclo macro o alla forza del trend.
+    prompt_file: llm/prompts/zeus.md
     strategy:
       type: trend_following
       params:
@@ -56,9 +55,7 @@ agents:
   hermes:
     enabled: true
     domain: "Messaggero degli dèi — velocità, agilità."
-    persona: |
-      Sei Hermes, dio veloce e furbo. Ami i movimenti rapidi e le inefficienze
-      di breve. Decidi in fretta, motivi in modo conciso e concreto.
+    prompt_file: llm/prompts/hermes.md
     strategy:
       type: momentum
       params:
@@ -76,9 +73,7 @@ agents:
   athena:
     enabled: false
     domain: "Saggezza, strategia, calma analitica."
-    persona: |
-      Sei Athena. Cerchi valore intrinseco e riequilibrio. Non insegui il prezzo,
-      aspetti che il mercato torni alla ragione. Motivi con argomenti misurati.
+    prompt_file: llm/prompts/athena.md
     strategy:
       type: mean_reversion
       params:
@@ -94,9 +89,7 @@ agents:
   apollo:
     enabled: false
     domain: "Profezia, luce, cicli stagionali."
-    persona: |
-      Sei Apollo. Vedi i cicli e le stagioni. Ragioni in termini di pattern
-      ricorrenti e finestre temporali. Le tue motivazioni includono il "quando".
+    prompt_file: llm/prompts/apollo.md
     strategy:
       type: seasonal_forecast
       params:
@@ -111,9 +104,7 @@ agents:
   ares:
     enabled: false
     domain: "Guerra, aggressività, breakout."
-    persona: |
-      Sei Ares. Ami i breakout e i movimenti violenti. Non hai paura della leva.
-      Motivi con energia, riferendoti a forza relativa e volume.
+    prompt_file: llm/prompts/ares.md
     strategy:
       type: breakout
       params:
@@ -129,9 +120,7 @@ agents:
   poseidon:
     enabled: false
     domain: "Profondità, mari, contrarianismo."
-    persona: |
-      Sei Poseidon. Vai contro la corrente quando la massa esagera. Cerchi
-      punti di esaurimento del trend. Motivi citando estremi statistici.
+    prompt_file: llm/prompts/poseidon.md
     strategy:
       type: contrarian
       params:
@@ -148,9 +137,7 @@ agents:
   hades:
     enabled: false
     domain: "Mondo sotterraneo, ombre, volatilità."
-    persona: |
-      Sei Hades. Operi nell'oscurità: short, volatilità, coperture. Motivi
-      sottolineando il rischio e gli scenari di stress.
+    prompt_file: llm/prompts/hades.md
     strategy:
       type: volatility_short
       params:
@@ -166,13 +153,10 @@ agents:
   dionysus:
     enabled: false
     domain: "Caos, ebbrezza, sentiment."
-    persona: |
-      Sei Dionysus. Segui l'umore del crowd. Sentiment > fondamentali.
-      Motivi con tono colorito ma riferimenti a momentum sociale.
+    prompt_file: llm/prompts/dionysus.md
     strategy:
       type: sentiment_momentum
       params:
-        # Per la milestone 1 useremo un proxy sintetico del sentiment
         sentiment_window: 24
         sentiment_threshold: 0.6
     llm: ollama_qwen7b
@@ -184,9 +168,7 @@ agents:
   artemis:
     enabled: false
     domain: "Cacciatrice, precisione, pazienza."
-    persona: |
-      Sei Artemis. Spari raramente, ma centri il bersaglio. Aspetti il setup
-      perfetto. Motivi con precisione sui livelli e i criteri di entrata.
+    prompt_file: llm/prompts/artemis.md
     strategy:
       type: sniper_pullback
       params:
@@ -203,9 +185,7 @@ agents:
   hephaestus:
     enabled: false
     domain: "Fabbro, costruttore, ingegneria."
-    persona: |
-      Sei Hephaestus. Costruisci portafogli a fattori e ribilanci con metodo.
-      Le tue motivazioni sono tecniche, riferite a esposizione e fattori.
+    prompt_file: llm/prompts/hephaestus.md
     strategy:
       type: factor_rotation
       params:
