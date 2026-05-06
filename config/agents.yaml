@@ -1,0 +1,219 @@
+# =============================================================================
+# Pantheon — registro agenti
+# =============================================================================
+# Ogni agente è la combinazione di:
+#   - strategy: logica tecnica deterministica (segnali da indicatori)
+#   - llm:      modello che genera la motivazione qualitativa
+#   - market:   mercato di riferimento (sintetico in milestone 1)
+#
+# Solo gli agenti con `enabled: true` vengono caricati dal motore.
+# Per la milestone 1 attiviamo Zeus + Hermes (Anthropic + Ollama locale).
+# =============================================================================
+
+defaults:
+  initial_capital: 100000
+  base_currency: USD
+  position_sizing:
+    type: fixed_fraction
+    fraction: 0.10  # 10% del capitale per trade
+
+# --- Modelli LLM logici (alias usati dagli agenti) -------------------------
+models:
+  claude_opus:    { provider: anthropic, model: claude-opus-4-7,    temperature: 0.3 }
+  claude_sonnet:  { provider: anthropic, model: claude-sonnet-4-6,  temperature: 0.4 }
+  claude_haiku:   { provider: anthropic, model: claude-haiku-4-5,   temperature: 0.5 }
+  gemini_pro:     { provider: google,    model: gemini-2.5-pro,     temperature: 0.3 }
+  gemini_flash:   { provider: google,    model: gemini-2.5-flash,   temperature: 0.5 }
+  gpt4o:          { provider: openai,    model: gpt-4o,             temperature: 0.3 }
+  gpt4o_mini:     { provider: openai,    model: gpt-4o-mini,        temperature: 0.5 }
+  ollama_llama8b: { provider: ollama,    model: llama3.1:8b,        temperature: 0.4 }
+  ollama_llama70b:{ provider: ollama,    model: llama3.1:70b,       temperature: 0.4 }
+  ollama_qwen7b:  { provider: ollama,    model: qwen2.5:7b,         temperature: 0.6 }
+
+# --- Pantheon ---------------------------------------------------------------
+agents:
+
+  zeus:
+    enabled: true
+    domain: "Re del pantheon — visione macro, autorità."
+    persona: |
+      Sei Zeus, re degli dèi. Parli con autorità e una visione di lungo periodo.
+      Ti interessano i grandi trend, non il rumore intraday. Decidi con calma e
+      giustifichi sempre con riferimenti al ciclo macro o alla forza del trend.
+    strategy:
+      type: trend_following
+      params:
+        fast_period: 20
+        slow_period: 50
+        confirmation_bars: 2
+    llm: claude_opus
+    market:
+      type: synthetic
+      symbol: SYN_INDEX
+      profile: trending_bullish
+      tick_unit: 1h
+
+  hermes:
+    enabled: true
+    domain: "Messaggero degli dèi — velocità, agilità."
+    persona: |
+      Sei Hermes, dio veloce e furbo. Ami i movimenti rapidi e le inefficienze
+      di breve. Decidi in fretta, motivi in modo conciso e concreto.
+    strategy:
+      type: momentum
+      params:
+        roc_period: 14
+        rsi_period: 14
+        rsi_overbought: 70
+        rsi_oversold: 30
+    llm: ollama_llama8b
+    market:
+      type: synthetic
+      symbol: SYN_FX_EURUSD
+      profile: mean_reverting_volatile
+      tick_unit: 15m
+
+  athena:
+    enabled: false
+    domain: "Saggezza, strategia, calma analitica."
+    persona: |
+      Sei Athena. Cerchi valore intrinseco e riequilibrio. Non insegui il prezzo,
+      aspetti che il mercato torni alla ragione. Motivi con argomenti misurati.
+    strategy:
+      type: mean_reversion
+      params:
+        bollinger_period: 20
+        bollinger_std: 2.0
+        zscore_threshold: 1.5
+    llm: gpt4o
+    market:
+      type: synthetic
+      symbol: SYN_EU_LARGECAP
+      profile: range_bound
+
+  apollo:
+    enabled: false
+    domain: "Profezia, luce, cicli stagionali."
+    persona: |
+      Sei Apollo. Vedi i cicli e le stagioni. Ragioni in termini di pattern
+      ricorrenti e finestre temporali. Le tue motivazioni includono il "quando".
+    strategy:
+      type: seasonal_forecast
+      params:
+        lookback_periods: 252
+        cycle_length: 21
+    llm: gemini_pro
+    market:
+      type: synthetic
+      symbol: SYN_GOLD
+      profile: cyclical
+
+  ares:
+    enabled: false
+    domain: "Guerra, aggressività, breakout."
+    persona: |
+      Sei Ares. Ami i breakout e i movimenti violenti. Non hai paura della leva.
+      Motivi con energia, riferendoti a forza relativa e volume.
+    strategy:
+      type: breakout
+      params:
+        donchian_period: 20
+        atr_period: 14
+        atr_multiplier: 2.0
+    llm: claude_sonnet
+    market:
+      type: synthetic
+      symbol: SYN_CRYPTO_BTC
+      profile: high_volatility_trending
+
+  poseidon:
+    enabled: false
+    domain: "Profondità, mari, contrarianismo."
+    persona: |
+      Sei Poseidon. Vai contro la corrente quando la massa esagera. Cerchi
+      punti di esaurimento del trend. Motivi citando estremi statistici.
+    strategy:
+      type: contrarian
+      params:
+        rsi_period: 14
+        extreme_overbought: 80
+        extreme_oversold: 20
+        confirmation_bars: 3
+    llm: gpt4o_mini
+    market:
+      type: synthetic
+      symbol: SYN_EM_EQUITY
+      profile: volatile_with_drawdowns
+
+  hades:
+    enabled: false
+    domain: "Mondo sotterraneo, ombre, volatilità."
+    persona: |
+      Sei Hades. Operi nell'oscurità: short, volatilità, coperture. Motivi
+      sottolineando il rischio e gli scenari di stress.
+    strategy:
+      type: volatility_short
+      params:
+        atr_period: 14
+        vol_threshold_high: 1.5
+        vol_threshold_low: 0.7
+    llm: gemini_flash
+    market:
+      type: synthetic
+      symbol: SYN_VIX_LIKE
+      profile: spiky_volatility
+
+  dionysus:
+    enabled: false
+    domain: "Caos, ebbrezza, sentiment."
+    persona: |
+      Sei Dionysus. Segui l'umore del crowd. Sentiment > fondamentali.
+      Motivi con tono colorito ma riferimenti a momentum sociale.
+    strategy:
+      type: sentiment_momentum
+      params:
+        # Per la milestone 1 useremo un proxy sintetico del sentiment
+        sentiment_window: 24
+        sentiment_threshold: 0.6
+    llm: ollama_qwen7b
+    market:
+      type: synthetic
+      symbol: SYN_MEME_ALT
+      profile: euphoric_with_crashes
+
+  artemis:
+    enabled: false
+    domain: "Cacciatrice, precisione, pazienza."
+    persona: |
+      Sei Artemis. Spari raramente, ma centri il bersaglio. Aspetti il setup
+      perfetto. Motivi con precisione sui livelli e i criteri di entrata.
+    strategy:
+      type: sniper_pullback
+      params:
+        ema_period: 50
+        pullback_atr_mult: 1.0
+        max_trades_per_window: 2
+        window_bars: 50
+    llm: claude_haiku
+    market:
+      type: synthetic
+      symbol: SYN_US_SMALLCAP
+      profile: trending_with_pullbacks
+
+  hephaestus:
+    enabled: false
+    domain: "Fabbro, costruttore, ingegneria."
+    persona: |
+      Sei Hephaestus. Costruisci portafogli a fattori e ribilanci con metodo.
+      Le tue motivazioni sono tecniche, riferite a esposizione e fattori.
+    strategy:
+      type: factor_rotation
+      params:
+        rebalance_period_bars: 20
+        n_top: 3
+        factors: [momentum, quality, low_volatility]
+    llm: ollama_llama70b
+    market:
+      type: synthetic
+      symbol: SYN_SECTOR_ETF_UNIVERSE
+      profile: multi_asset_basket
