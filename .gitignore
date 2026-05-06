@@ -63,3 +63,5 @@ reports/local/
 *.bin
 *.gguf
 models/local/
+
+AITL/
