@@ -1,0 +1,44 @@
+# =============================================================================
+# Parametri del Metodo. Unico posto in cui vivono le soglie.
+# Etichette fonte:
+#   [CICC]   "Comincia ad Investire con Carlà", ed. 2021 (versione più recente)
+#   [II]     "Investire Intelligente", 2007-2011 (versione originale)
+#   [FC&B]   "Vincere la Maratona come FC & Buffett"
+#   [NOSTRA] scelta di questo progetto, NON viene da FinanzaWorld
+# =============================================================================
+
+allocazione:            # percentuali [CICC cap. III]
+  ansiosa:     {liquidita: 20, obbligazioni: 50, azioni_etf: 30}   # oppure età 70+
+  tranquilla:  {liquidita: 15, obbligazioni: 40, azioni_etf: 45}   # oppure età 50-69
+  aggressiva:  {liquidita: 5,  obbligazioni: 30, azioni_etf: 65}   # oppure età 20-49
+  tolleranza_punti: 5          # [NOSTRA] scostamento oltre il quale si segnala
+
+metodo:
+  # Nessuno stop loss (scelta dell'utente, in linea con [CICC] 2021). Sotto queste soglie si
+  # rilegge soltanto l'analisi: un calo da solo non è mai un motivo per vendere.
+  soglia_riesame_azioni: -7    # numero da [II] [FC&B], uso come riesame [NOSTRA]
+  soglia_riesame_etf: -15      # numero da [FC&B], uso come riesame [NOSTRA]
+  top_vincitore: 30            # [CICC] (era 40 in [II])
+  restituzione_profitti: 25    # [CICC] bussola take profit: % del profitto massimo restituita
+  prima_tranche_max: 40        # [CICC] 20/40% della cifra destinata (era 25/50 in [II])
+  azioni_min: 6                # [II] "I 10 errori"
+  azioni_max: 15               # [II]
+  peso_max_singola_azione: 10  # [NOSTRA] % del patrimonio investibile
+
+obbligazioni:
+  rating_minimo: BBB-          # [II] app. C: da BB in giù è speculazione
+  peso_max_emittente_corporate: 5   # [NOSTRA] %
+  # Strutturate: vietate [II] app. C ("ciò che non si capisce va evitato")
+
+valutazione:
+  premio_rischio: 4.0          # [NOSTRA] punti sopra il titolo di Stato decennale
+  crescita_max: 15             # [NOSTRA] tetto alla crescita ipotizzabile per 10 anni
+  crescita_terminale: 2.0      # [NOSTRA]
+  margine_sicurezza: 30        # [CICC cap. XXIV] Graham
+
+fisco_italia:                  # [NOSTRA] da verificare con la banca o il commercialista
+  aliquota_ordinaria: 26.0
+  aliquota_titoli_stato: 12.5
+  bollo_annuo: 0.2
+
+prezzi_manuali_vecchi_dopo_giorni: 7   # [NOSTRA]

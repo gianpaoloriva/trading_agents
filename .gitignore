@@ -1,4 +1,11 @@
-# --- Cartelle escluse esplicitamente ---
+# --- Dati personali: MAI su git ---
+portafoglio/*
+!portafoglio/.gitkeep
+
+# --- Libri e documenti coperti da copyright ---
+docs/
+
+# --- Altro progetto ---
 AITL/
 
 # --- macOS / IDE ---
@@ -6,62 +13,20 @@ AITL/
 .idea/
 .vscode/
 *.swp
-*.swo
 
 # --- Python ---
 __pycache__/
 *.py[cod]
-*$py.class
 *.egg-info/
-.eggs/
 build/
 dist/
 .venv/
-venv/
-env/
 .pytest_cache/
-.mypy_cache/
 .ruff_cache/
-.ipynb_checkpoints/
-
-# --- Node / JS ---
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-.next/
-.nuxt/
-.cache/
 
 # --- Segreti e config locale ---
 .env
 .env.*
-!.env.example
 *.key
 *.pem
-secrets/
-credentials/
-
-# --- Database / state locali ---
-*.sqlite
-*.sqlite3
-*.db
-state.db
-data/runtime/
-data/cache/
-
-# --- Log e output ---
-*.log
-logs/
-runs/
-artifacts/
-reports/local/
-
-# --- File temporanei dei modelli ---
-*.ckpt
-*.bin
-*.gguf
-models/local/
-
-AITL/
+.claude/settings.local.json

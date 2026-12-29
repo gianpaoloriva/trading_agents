@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(uv run maratona decidi:*)",
+      "Bash(maratona decidi:*)",
+      "Bash(.venv/bin/maratona decidi:*)"
+    ]
+  }
+}

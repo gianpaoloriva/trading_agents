@@ -1,0 +1,30 @@
+# ESEMPIO INVENTATO. Il portafoglio vero sta in portafoglio/portafoglio.yaml (fuori da git).
+aggiornato_il: 2026-12-29
+liquidita_eur: 45000          # include la riserva spese
+posizioni:
+  - id: vwce
+    nome: ETF azionario mondiale
+    classe: etf_azionario
+    ticker: VWCE.DE           # simbolo Yahoo Finance: il prezzo si scarica da solo
+    quantita: 200
+    prezzo_carico: 105.0      # nella valuta di quotazione
+    acquistato_il: 2024-03-15
+  - id: eni
+    nome: Eni
+    classe: azione
+    ticker: ENI.MI
+    quantita: 400
+    prezzo_carico: 14.2
+    acquistato_il: 2025-02-10
+    cifra_destinata_eur: 10000
+  - id: btp-2034
+    nome: BTP esempio 4% 2034
+    classe: obbligazione
+    quantita: 40000           # valore nominale
+    prezzo_carico: 99.5
+    prezzo: 98.2              # corso secco, copiato dalla banca
+    prezzo_del: 2026-12-28
+    titolo_di_stato: true
+    cedola: 4.0
+    scadenza: 2034-03-01
+    rating: BBB+

@@ -1,0 +1,11 @@
+# ESEMPIO INVENTATO. Il profilo vero sta in portafoglio/profilo.yaml (fuori da git).
+eta: 55
+psicologia: tranquilla        # ansiosa | tranquilla | aggressiva
+riserva_spese_eur: 20000      # soldi che possono servire a breve: NON si investono
+risparmio_annuo_eur: 6000
+orizzonte_anni: 20
+punta_obbligazioni: 10        # punti percentuali spostati dalle azioni ai bond
+desideri:
+  - Cedole regolari per integrare il reddito
+vincoli:
+  - Niente leva

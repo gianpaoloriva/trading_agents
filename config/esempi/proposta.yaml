@@ -1,0 +1,14 @@
+# ESEMPIO INVENTATO di proposta. Si registra con: maratona proponi FILE
+strumento: BTP esempio 4% 2034
+classe: obbligazione          # azione | etf_azionario | etf_obbligazionario | obbligazione | monetario | materie_prime
+azione: compra                # compra | accumula | riduci | vendi | mantieni
+importo_eur: 5000
+rating: BBB+
+titolo_di_stato: true
+tesi: Porta la quota obbligazioni verso il target del profilo.
+contro: Se i tassi salgono di un punto il prezzo perde circa il 6%.
+invalidazione: Serve la liquidità prima della scadenza, oppure il rating scende sotto BBB-.
+fiducia: media                # bassa | media | alta
+orizzonte: fino a scadenza
+fonti:
+  - "maratona bond ... (2026-12-29)"
