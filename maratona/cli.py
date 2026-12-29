@@ -154,12 +154,16 @@ def cmd_registro(args) -> None:
             f"{i['id']} {i['quando'][:10]} [{i['stato']}] {i['azione']} {i['strumento']} "
             f"{i['importo_eur']:,.0f} € (fiducia {i['fiducia']})"
         )
+        if i["subordinata"]:
+            print("    ATTENZIONE: obbligazione subordinata")
+        for w in i["avvisi"]:
+            print(f"    AVVISO: {w}")
         if i["nota"]:
             print(f"    nota: {i['nota']}")
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="maratona", description=__doc__)
+    parser = argparse.ArgumentParser(prog="maratona", description=__doc__, allow_abbrev=False)
     parser.add_argument("--cartella", type=Path, default=ROOT / "portafoglio")
     sub = parser.add_subparsers(required=True)
 

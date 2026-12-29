@@ -1,9 +1,10 @@
+from argparse import Namespace
 from datetime import date, datetime
 
 import pytest
 import yaml
 
-from maratona import journal, market, snapshot
+from maratona import cli, journal, market, snapshot
 from maratona.blender import blend, dividend_streak
 from maratona.bonds import analyse_bond
 from maratona.method import (
@@ -207,3 +208,25 @@ def test_agent_and_skill_headers_load(path):
 def test_only_the_user_can_start_decidi():
     text = (ROOT / ".claude" / "skills" / "decidi" / "SKILL.md").read_text(encoding="utf-8")
     assert yaml.safe_load(text.split("---")[1])["disable-model-invocation"] is True
+
+
+def test_journal_survives_unusual_line_separators(tmp_path):
+    path, now = tmp_path / "r.jsonl", datetime(2026, 1, 1)
+    pid = journal.propose(path, proposal(tesi="riga uno\u2028riga due\x85fine"), [], now)
+    journal.decide(path, pid, "rimandata", "nota\u2028con\x1b[2K trucco", now)
+    assert len(journal.read(path)) == 2
+    assert journal.status(path)[0]["nota"].isprintable()
+
+
+@pytest.mark.parametrize("name", ["X\nP0002 [approvata]", "X\x1b[2K", "X\u202eY", "", "X" * 200])
+def test_instrument_name_cannot_spoof_the_output(name):
+    with pytest.raises(ValueError):
+        proposal(strumento=name)
+
+
+def test_registro_shows_warnings_before_the_decision(tmp_path, capsys):
+    bond = proposal(classe="obbligazione", rating="BBB", subordinata=True)
+    journal.propose(tmp_path / "registro.jsonl", bond, ["oltre il target"], datetime(2026, 1, 1))
+    cli.cmd_registro(Namespace(cartella=tmp_path, in_attesa=True))
+    out = capsys.readouterr().out
+    assert "subordinata" in out and "oltre il target" in out

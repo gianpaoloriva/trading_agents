@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from datetime import date
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -24,6 +24,16 @@ BUCKET = {
     "obbligazione": "obbligazioni",
     "monetario": "liquidita",
 }
+
+
+def _single_line(text: str) -> str:
+    if not text.isprintable():
+        raise ValueError("sono ammessi solo caratteri stampabili, su una riga")
+    return text
+
+
+# Shown to the user when deciding: must not be able to fake or hide terminal output.
+Line = Annotated[str, Field(min_length=1, max_length=120), AfterValidator(_single_line)]
 
 
 class Strict(BaseModel):
@@ -80,7 +90,7 @@ class Portfolio(Strict):
 
 
 class Proposal(Strict):
-    strumento: str
+    strumento: Line
     classe: AssetClass
     azione: Literal["compra", "accumula", "riduci", "vendi", "mantieni"]
     importo_eur: float = Field(ge=0)
@@ -88,7 +98,7 @@ class Proposal(Strict):
     contro: str = Field(min_length=10)
     invalidazione: str = Field(min_length=10)
     fiducia: Literal["bassa", "media", "alta"]
-    orizzonte: str
+    orizzonte: Line
     fonti: list[str] = Field(min_length=1)
     cifra_destinata_eur: float | None = Field(default=None, gt=0)
     titolo_di_stato: bool = False

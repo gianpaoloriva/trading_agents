@@ -14,13 +14,13 @@ OUTCOMES = ("approvata", "rifiutata", "rimandata")
 def read(path: Path) -> list[dict]:
     if not path.exists():
         return []
-    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").split("\n") if x.strip()]
 
 
 def _append(path: Path, event: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(event, ensure_ascii=False) + "\n")
+        f.write(json.dumps(event) + "\n")
 
 
 def propose(path: Path, proposal: Proposal, warnings: list[str], now: datetime) -> str:
@@ -54,7 +54,7 @@ def decide(path: Path, pid: str, outcome: str, note: str, now: datetime) -> None
             "id": pid,
             "quando": now.isoformat(timespec="seconds"),
             "esito": outcome,
-            "nota": note,
+            "nota": "".join(c if c.isprintable() else " " for c in note),
         },
     )
 
